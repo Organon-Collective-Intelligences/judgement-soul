@@ -1,0 +1,84 @@
+{
+  "schema": "organon.verification/v1",
+  "recordedDate": "2026-11-29",
+  "scope": "Standalone Soul extraction; local uncommitted working trees",
+  "revision": null,
+  "hostedCiRun": false,
+  "humanReview": "not performed",
+  "liveModelRequest": false,
+  "environment": {
+    "node": "24.15.0",
+    "npm": "12.2.0",
+    "pnpm": "12.18.0"
+  },
+  "repositories": {
+    "judgement-soul": {
+      "checks": [
+        {
+          "command": "npm ci --offline --no-audit --no-fund",
+          "result": "passed"
+        },
+        { "command": "npm run typecheck", "result": "passed" },
+        {
+          "command": "npm test",
+          "result": "passed",
+          "passed": 25,
+          "skipped": 0,
+          "mode": "Built JavaScript exports, strict policy validation, packed independent consumer and declaration type checking"
+        }
+      ]
+    },
+    "organon-mettle": {
+      "checks": [
+        {
+          "command": "pnpm install --offline --frozen-lockfile",
+          "result": "passed"
+        },
+        { "command": "pnpm typecheck", "result": "passed" },
+        {
+          "command": "pnpm test",
+          "result": "passed",
+          "passed": 43,
+          "skipped": 18
+        },
+        {
+          "command": "pnpm test:integration",
+          "result": "passed",
+          "passed": 18,
+          "skipped": 0,
+          "mode": "Actual PostgreSQL and API with synthetic actors"
+        },
+        {
+          "command": "pnpm test:https",
+          "result": "passed",
+          "passed": 2,
+          "skipped": 0
+        }
+      ]
+    },
+    "organon-platform": {
+      "checks": [
+        {
+          "command": "pnpm exec turbo run typecheck build --filter='./apps/*' --concurrency=1 --force",
+          "result": "passed",
+          "applications": 4,
+          "successfulTasks": 8,
+          "cacheHits": 0
+        },
+        { "command": "pnpm test:unit", "result": "passed", "passed": 61 },
+        {
+          "command": "ORGANON_TEST_ORIGIN=https://organon.localhost:4443 pnpm exec playwright test --config=playwright.accounts.config.ts --grep 'Soul follows'",
+          "result": "passed",
+          "passed": 1,
+          "mode": "Actual local HTTPS, identity, 2FA, API and database; final repeat after validator deduplication"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Full browser suites were not rerun for this extraction",
+    "Hosted CI needs a committed and pinned Soul revision",
+    "Synthetic deterministic flow; no reviewed evidence retrieval or learned judgement",
+    "Additive intent and trace envelopes are not yet consumed or persisted by the existing Composer/API"
+  ]
+}

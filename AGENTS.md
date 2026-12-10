@@ -1,0 +1,3 @@
+# Judgement Soul engineering instructions
+
+Read `docs/architecture/judgement-soul-layer2-assessment.md` and the policy in `docs/engineering/QUALITY-MANDATE.md` before substantial changes. Soul is a pure policy module: no provider calls, credentials, filesystem, database, HTTP server, tool execution or UI composition. Mettle owns trusted identity, permissions, orchestration, persistence and consent. Keep the existing API compatible; expose shared schemas through `./contracts` without importing the policy engine into browser code. Use synthetic test input. Never represent the deterministic reference or keyword guard as validated clinical judgement. Run scoped tests when authorised and report exact results. Do not publish or push without user authorisation.

@@ -1,3 +1,11 @@
+# Private local configuration (including the previously mistyped env name)
+.nev
+.nev.*
+secrets/
+private/
+*.pem
+*.key
+
 # Logs
 logs
 *.log
