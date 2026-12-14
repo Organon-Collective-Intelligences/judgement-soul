@@ -67,6 +67,30 @@ The host must check user/tenant/app ownership, document revision, server-issued 
 - `createJudgementTrace(state, { eventId, runId })`: `organon.soul-trace/v1` metadata with offered/chosen IDs, selected strategy, capability names and a reason code. The host supplies UUIDs. Narratives and capability arguments are omitted. Even this minimal metadata remains sensitive and requires host-controlled access/retention.
 - `@organon/judgement-soul/contracts`: browser-safe Zod validators and types, including canonical `SoulDirection` and `SoulDepth`. Import this subpath when policy code is not needed.
 
+### Emergent understanding experiment
+
+`@organon/judgement-soul/emergence` exports `generateFramework(request, model, signal?)`. The request carries the deployed companion's effective purpose, the peer's latest enquiry, and optional authorised dialogue. The module validates the request and calls `model(request, signal, systemPrompt)` once. The adapter sends the supplied prompt as the system instruction and the request as separate enquiry data, then returns a decoded JSON value. The module validates the complete framework using Zod and surfaces adapter and validation errors to the host.
+
+`emergentFrameworkSchema` in `@organon/judgement-soul/contracts` describes the versioned result. Sections use model-generated IDs, titles, and summaries. Optional parent links express hierarchy, and separately described links express relationships across sections. Validation bounds the data and rejects unknown fields, duplicate IDs, hierarchy cycles, and missing references. Section subjects and link meanings come from the model.
+
+The experiment is independent of the companion flows. The host selects and configures the provider and model before invoking the adapter. The exported `frameworkGenerationSystemPrompt` gives each provider the same principles and method of enquiry. See the [emergent understanding ADR](docs/architecture/ADR-emergent-understanding.md) for the intended generation, judgement, and discovery boundaries.
+
+For the Stage 4 human review, capture the exact system prompt, synthetic inputs, and complete model text before decoding or validation. Record the model ID, route, finish reason, validation result, input and output tokens, and the basis of the cost estimate for each call. Compare the careStudio LV-01 opening, the Forfar-to-Edinburgh follow-up, and the Give Care worker's opening question under the same deployed purpose. Look for useful connections, explicit uncertainty about earlier options after a change of situation, and notes that distinguish what the peer said from material inferences or open questions. Schema validation checks the format. Live output review assesses understanding.
+
+### Judgement and the reply spectrum
+
+The host can call `judgeFramework({ ...request, framework }, model, signal?)` after `generateFramework`. The second model call uses `frameworkJudgementSystemPrompt` and receives the complete framework, including relationships, together with the effective purpose, latest enquiry and authorised dialogue. It returns a direct `reply` and a `pathways` array of zero to five possible enquiries. Each pathway cites one or more IDs from that framework. An empty array supports straightforward answers and situations where a choice would add friction.
+
+The `emergentJudgementSchema` export in `@organon/judgement-soul/contracts` checks the reply shape and rejects duplicate option wording. `judgeFramework` additionally verifies that every section reference belongs to the framework supplied to the call. Human review checks the relevance of the reply, whether the options help the peer make different decisions, and how faithfully they express the underlying relationships. For a hands-on care question with missing context, review both the reply and the pathways for whether they make the missing checks clear and keep specific techniques out. Pathway selection and authorisation belong to the host. The result contains proposals for the peer to consider.
+
+### Bounded evaluation and refinement
+
+`runEmergence(request, adapter, options?)` runs generation, framework review, judgement and reply review. The reviewer can accept, ask for a specific revision, or hold the response. A revision is reviewed again before the next stage. The review looks at grounding, material omissions, unsupported assumptions, uncertainty, distinctness of choices, autonomy, proportionality, and safety. It uses the peer's enquiry and the complete current draft as evidence.
+
+The defaults are two total refinements, a 30-second deadline, and a USD $0.01 cost reservation ceiling. An accepted first pass calls the model four times. Two refinements add at most four calls. `options.limits` can override any default. The adapter supplies a per-call upper bound in USD microdollars through `estimateMaxCostMicros` and enforces its own provider limits. Soul reserves that amount before dispatch. It passes one deadline signal through the run and stops awaiting the adapter at the deadline. External cancellation propagates to the caller.
+
+A released result includes the reviewed framework and judgement. A held result includes a reason and a trace of calls, reserved cost and evaluation findings. It contains no reply for the peer to receive. The host controls the handling of held results, provider usage accounting, and what evidence can be retained for human review. Model review supplements the host's safety controls and human assessment.
+
 ## Mettle development
 
 Keep these repositories as siblings:

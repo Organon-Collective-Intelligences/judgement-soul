@@ -22,6 +22,10 @@
     "./contracts": {
       "types": "./dist/contracts.d.ts",
       "import": "./dist/contracts.js"
+    },
+    "./emergence": {
+      "types": "./dist/emergence/index.d.ts",
+      "import": "./dist/emergence/index.js"
     }
   },
   "files": [

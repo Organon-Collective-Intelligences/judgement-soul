@@ -202,3 +202,9 @@ export type ExperienceIntent = z.infer<typeof experienceIntentSchema>;
 export type JudgementTrace = z.infer<typeof judgementTraceSchema>;
 
 export * from "./protocol-contract.js";
+export { emergentFrameworkSchema } from "./emergence/framework.js";
+export type { EmergentFramework } from "./emergence/framework.js";
+export { emergentJudgementSchema } from "./emergence/judgement-contract.js";
+export type { EmergentJudgement } from "./emergence/judgement-contract.js";
+export { emergenceEvaluationSchema } from "./emergence/evaluation-contract.js";
+export type { EmergenceEvaluation } from "./emergence/evaluation-contract.js";
