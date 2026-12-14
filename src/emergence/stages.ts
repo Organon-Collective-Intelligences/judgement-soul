@@ -12,6 +12,7 @@ export { frameworkGenerationSystemPrompt } from "./understanding-prompt.js";
 
 export const frameworkRequestSchema = z.strictObject({
   purpose: inputSchema,
+  knowledge: inputSchema.optional(),
   enquiry: inputSchema,
   dialogue: dialogueSchema.optional(),
 });
